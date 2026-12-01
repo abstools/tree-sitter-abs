@@ -877,7 +877,6 @@ module.exports = grammar({
     ),
 
     original_call_expression: $ => seq(
-      // TODO: Add delta-id or core. reference ABS antlr grammar
       optional(seq(
         field("target", choice(
           $.core,
