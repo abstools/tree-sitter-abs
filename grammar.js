@@ -436,17 +436,17 @@ module.exports = grammar({
       field("module", $.module_name),
     ),
 
-    from_import: $ => seq(
+    from_import: $ => seq(
       commaSep1(field("symbol", $.any_name)),
       "from",
       field("module", $.module_name),
     ),
 
-    qualified_import: $ => seq(
+    qualified_import: $ => seq(
       commaSep1(field("symbol", $.any_name)),
     ),
 
-    export_declaration: $ => seq(
+    export_declaration: $ => seq(
       "export",
       choice(
         $.wildcard,
@@ -519,13 +519,13 @@ module.exports = grammar({
   
     // Represents type_use in ANTLR grammar
     // Typically used to declare the static types of variables, methods and fields
-    type: $ => choice(
+    type: $ => choice(
       $.annotated_type,
       $._unannotated_type,
     ),
 
     // Type with annotation
-    annotated_type: $ => seq(
+    annotated_type: $ => seq(
       field("annotations", $.annotations),
       $._unannotated_type,
     ),
@@ -533,7 +533,7 @@ module.exports = grammar({
     // Represents type_exp in ANTLR grammar
     // Types without annotations on the base type
     // (Generic) Type arguments can have annotations
-    _unannotated_type: $ => choice(
+    _unannotated_type: $ => choice(
       $.type_name,
       $.generic_type,
     ),
@@ -695,7 +695,7 @@ module.exports = grammar({
       optional(field("finalizer", $.finally_clause)),
     )),
 
-    catch_clause: $ => seq(
+    catch_clause: $ => seq(
       "catch",
       choice(
         $.statement_branch,
@@ -703,7 +703,7 @@ module.exports = grammar({
       ),
     ),
 
-    finally_clause: $ => seq(
+    finally_clause: $ => seq(
       "finally",
       $.statement,
     ),
@@ -761,7 +761,7 @@ module.exports = grammar({
     //
     // All case statements are valid case expressions (if the final semicolon is removed)
     // As empty statements are not allowed, this is not ambiguous
-    old_case_statement: $ => seq(
+    old_case_statement: $ => seq(
       optional(field("annotations", $.annotations)),
       "case",
       field("condition", $.pure_expression),
@@ -1047,7 +1047,7 @@ module.exports = grammar({
       optional(";"),
     ),
 
-    old_if_expression: $ => seq(
+    old_if_expression: $ => seq(
       "if",
       field("condition", $.pure_expression),
       "then",
@@ -1059,14 +1059,14 @@ module.exports = grammar({
     // The ABS compiler has both parenthesis optional
     // which means that uneven parenthesis such as "let (Int x"
     // is accepted by the ABS compiler
-    let_expression: $ => seq(
+    let_expression: $ => seq(
       "let",
       commaSep1($.let_binding),
       "in",
       field("body", $.pure_expression),
     ),
 
-    let_binding: $ => seq(
+    let_binding: $ => seq(
       choice(
         $.parenthesized_variable_declaration,
         $.variable_declaration,
@@ -1075,14 +1075,14 @@ module.exports = grammar({
       field("value", $.pure_expression),
     ),
 
-    parenthesized_variable_declaration: $ => seq(
+    parenthesized_variable_declaration: $ => seq(
       "(",
       field("type", $.type), 
       field("name", $.identifier),
       ")",
     ),
 
-    variable_declaration: $ => seq(
+    variable_declaration: $ => seq(
       field("type", $.type), 
       field("name", $.identifier),
     ),
@@ -1146,7 +1146,7 @@ module.exports = grammar({
     // Unlike in normal string literals, backslash (the character literal) is not escaped
     // `\ ` will therefore evaluate to a string containing a backslash and a space
     
-    template_string_literal: $ => seq(
+    template_string_literal: $ => seq(
       "`",
       repeat(choice(
         $.template_string_escape_sequence,
@@ -1166,9 +1166,9 @@ module.exports = grammar({
 
     // Only '`' and '$' can be escaped inside template strings
     // '\' followed by anything else is there part of string content
-    template_string_content: _ => token.immediate(prec(1, /([^`$\\]|\\[^`$])+/)),
+    template_string_content: _ => token.immediate(prec(1, /([^`$\\]|\\[^`$])+/)),
 
-    template_string_substitution: $ => seq(
+    template_string_substitution: $ => seq(
       "$",
       $.pure_expression,
       "$",
@@ -1402,7 +1402,7 @@ module.exports = grammar({
       repeat($.delta_clause),
     ),
 
-    feature: $ => seq(
+    feature: $ => seq(
       field("name", $._feature_name),
       optional($.attribute_assignment_block),
     ),
@@ -1417,7 +1417,7 @@ module.exports = grammar({
       token.immediate("'"),
     ),
 
-    attribute_assignment_block: $ => seq(
+    attribute_assignment_block: $ => seq(
       "{",
       commaSep1($.attribute_assignment),
       "}",
@@ -1433,7 +1433,7 @@ module.exports = grammar({
       )),
     ),
 
-    delta_clause: $ => seq(
+    delta_clause: $ => seq(
       "delta",
       $.delta_specification,
       optional($.after_condition),
@@ -1546,7 +1546,7 @@ module.exports = grammar({
       $.product_parenthesized_expression,
     ),
 
-    product_difference: $ => prec.left(SET_PREC.DIFFERENCE, seq(
+    product_difference: $ => prec.left(SET_PREC.DIFFERENCE, seq(
       field("left", $.product_expression),
       "-",
       field("right", $.product_expression),
@@ -1564,19 +1564,19 @@ module.exports = grammar({
       field("right", $.product_expression),
     )),
 
-    feature_set: $ => seq(
+    feature_set: $ => seq(
       "{",
       commaSep1($.feature),
       "}",
     ),
 
-    product_parenthesized_expression: $ => seq(
+    product_parenthesized_expression: $ => seq(
       "(",
       $.product_expression,
       ")",
     ),
 
-    root_feature: $ => seq(
+    root_feature: $ => seq(
       "root",
       $.feature_declaration,
     ),
@@ -1602,7 +1602,7 @@ module.exports = grammar({
       "}",
     ),
 
-    feature_group: $ => seq(
+    feature_group: $ => seq(
       "group",
       field("cardinality", $._group_cardinality),
       field("members", $.group_member_list),
@@ -1636,7 +1636,7 @@ module.exports = grammar({
       $.feature_declaration,
     ),
 
-    feature_attribute: $ => seq(
+    feature_attribute: $ => seq(
       field("type", $.type_identifier), 
       choice(
         seq(
@@ -1662,7 +1662,7 @@ module.exports = grammar({
       $.expression_constraint,
     ),
 
-    feature_constraint: $ => seq(
+    feature_constraint: $ => seq(
       field("kind", choice(
         alias("exclude", $.exclude),
         alias("require", $.require)
@@ -1672,7 +1672,7 @@ module.exports = grammar({
       ";",
     ),
 
-    expression_constraint: $ => seq(
+    expression_constraint: $ => seq(
       optional(seq(
         field("kind", choice(
           alias("ifin", $.if_in),
@@ -1684,7 +1684,7 @@ module.exports = grammar({
       ";",
     ),
 
-    range: $ => seq(
+    range: $ => seq(
       "[",
       field("start", $._boundary_integer),
       "..",
@@ -1698,7 +1698,7 @@ module.exports = grammar({
       "}",
     ),
 
-    _boundary_integer: $ => choice(
+    _boundary_integer: $ => choice(
       $.unbounded, 
       alias($._signed_integer_literal, $.integer_literal),
     ),
