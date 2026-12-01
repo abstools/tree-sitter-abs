@@ -1127,7 +1127,7 @@ module.exports = grammar({
       token.immediate('"'),
     ),
 
-    escape_sequence: _ => token.immediate(prec(1, seq(
+    escape_sequence: _ => token.immediate(seq(
       "\\",
       choice(
         "\\",
@@ -1136,7 +1136,7 @@ module.exports = grammar({
         "n",
         "r",
       ),
-    ))),
+    )),
 
     string_content: _ => token.immediate(prec(1, /[^\\\"\r\n]+/)),
 
@@ -1156,13 +1156,13 @@ module.exports = grammar({
       token.immediate("`"),
     ),
 
-    template_string_escape_sequence: _ => token.immediate(prec(1, seq(
+    template_string_escape_sequence: _ => token.immediate(seq(
       "\\",
       choice(
         "`",
         "$",
       ),
-    ))),
+    )),
 
     // Only '`' and '$' can be escaped inside template strings
     // '\' followed by anything else is there part of string content
