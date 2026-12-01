@@ -79,6 +79,7 @@ module ABS;
   `$/* Comment inside substitution */name$`;
   `$// Line comment inside substitution name$`;
       name$`;
+  `// Line comment inside template string`;
 }
 
 ---
@@ -120,7 +121,10 @@ module ABS;
         (template_string_literal
           (template_string_substitution
             (comment)
-            (identifier)))))))
+            (identifier))))
+      statement: (expression_statement
+        (template_string_literal
+          (template_string_content))))))
 
 ==============================
 As expression
