@@ -5968,7 +5968,7 @@
           "name": "name",
           "content": {
             "type": "SYMBOL",
-            "name": "_feature_name"
+            "name": "type_identifier"
           }
         },
         {
@@ -5982,35 +5982,6 @@
               "type": "BLANK"
             }
           ]
-        }
-      ]
-    },
-    "_feature_name": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "feature_prime"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "type_identifier"
-        }
-      ]
-    },
-    "feature_prime": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "type_identifier"
-        },
-        {
-          "type": "IMMEDIATE_TOKEN",
-          "content": {
-            "type": "STRING",
-            "value": "'"
-          }
         }
       ]
     },

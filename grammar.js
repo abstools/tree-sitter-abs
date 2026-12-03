@@ -1402,18 +1402,8 @@ module.exports = grammar({
     ),
 
     feature: $ => seq(
-      field("name", $._feature_name),
+      field("name", $.type_identifier),
       optional($.attribute_assignment_block),
-    ),
-
-    _feature_name: $ => choice(
-      $.feature_prime,
-      $.type_identifier,
-    ),
-
-    feature_prime: $ => seq(
-      $.type_identifier,
-      token.immediate("'"),
     ),
 
     attribute_assignment_block: $ => seq(
