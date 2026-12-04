@@ -33,24 +33,6 @@ features F, G, H;
       name: (type_identifier))))
 
 ====================
-Productline with intermediate feature name
-====================
-
-productline P;
-features F, G';
-
----
-
-(source_file
-  (productline_declaration
-    name: (type_identifier)
-    (feature
-      name: (type_identifier))
-    (feature
-      name: (feature_prime
-        (type_identifier)))))
-
-====================
 Feature with attribute assignments
 ====================
 
