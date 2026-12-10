@@ -844,7 +844,6 @@ module ABS;
             (identifier))))
       statement: (expression_statement
         (original_call_expression
-          target: (core)
           arguments: (argument_list
             (identifier))))
       statement: (expression_statement

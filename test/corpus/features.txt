@@ -41,7 +41,6 @@ root FM {
       name: (type_identifier)
       body: (feature_body
         (feature_group
-          cardinality: (one_of)
           members: (group_member_list
             (group_member
               (feature_declaration
@@ -66,13 +65,11 @@ root FM {
       name: (type_identifier)
       body: (feature_body
         (feature_group
-          cardinality: (all_of)
           members: (group_member_list
             (group_member
               (feature_declaration
                 name: (type_identifier)))
             (group_member
-              modifier: (optional)
               (feature_declaration
                 name: (type_identifier)))))))))
 
@@ -157,14 +154,12 @@ root FM {
       name: (type_identifier)
       body: (feature_body
         (feature_group
-          cardinality: (all_of)
           members: (group_member_list
             (group_member
               (feature_declaration
                 name: (type_identifier)
                 body: (feature_body
                   (feature_group
-                    cardinality: (one_of)
                     members: (group_member_list
                       (group_member
                         (feature_declaration
@@ -173,7 +168,6 @@ root FM {
                         (feature_declaration
                           name: (type_identifier))))))))
             (group_member
-              modifier: (optional)
               (feature_declaration
                 name: (type_identifier)))))))))
 
@@ -247,7 +241,6 @@ root FM {
       name: (type_identifier)
       body: (feature_body
         (feature_group
-          cardinality: (one_of)
           members: (group_member_list
             (group_member
               (feature_declaration
@@ -256,10 +249,8 @@ root FM {
               (feature_declaration
                 name: (type_identifier)))))
         (feature_constraint
-          kind: (require)
           target: (type_identifier))
         (feature_constraint
-          kind: (exclude)
           target: (type_identifier))))))
 
 ====================
@@ -280,10 +271,8 @@ root FM {
       name: (type_identifier)
       body: (feature_body
         (expression_constraint
-          kind: (if_in)
           condition: (type_identifier))
         (expression_constraint
-          kind: (if_out)
           condition: (model_unary_expression
             argument: (type_identifier)))
         (expression_constraint
@@ -315,7 +304,6 @@ extension FM {
           start: (integer_literal)
           end: (integer_literal)))
       (feature_constraint
-        kind: (require)
         target: (type_identifier)))))
 
 ====================
@@ -333,7 +321,6 @@ extension FM {
     feature: (type_identifier)
     body: (feature_body
       (feature_group
-        cardinality: (one_of)
         members: (group_member_list
           (group_member
             (feature_declaration
@@ -638,7 +625,6 @@ root Other
       name: (type_identifier)
       body: (feature_body
         (feature_group
-          cardinality: (one_of)
           members: (group_member_list
             (group_member
               (feature_declaration
